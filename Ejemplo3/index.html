@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistema de Citas - Ejemplo3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <header class="bg-white shadow">
+      <div class="max-w-4xl mx-auto px-4 py-6 flex items-center justify-between">
+        <h1 class="text-2xl font-semibold">Sistema de Citas</h1>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <section class="md:col-span-2">
+          <h2 class="text-xl font-semibold mb-4">Agenda</h2>
+          <div id="appointments" class="space-y-4"></div>
+        </section>
+
+        <aside class="bg-white p-4 rounded shadow">
+          <h3 id="formTitle" class="font-semibold mb-2">Crear cita</h3>
+          <form id="appointmentForm" class="space-y-2">
+            <input type="hidden" id="aId" />
+            <label class="block">
+              <span class="text-sm">Cliente</span>
+              <input id="aClient" class="w-full border rounded px-2 py-1" placeholder="Nombre del cliente" required />
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="block">
+                <span class="text-sm">Fecha</span>
+                <input id="aDate" type="date" class="w-full border rounded px-2 py-1" required />
+              </label>
+              <label class="block">
+                <span class="text-sm">Hora</span>
+                <input id="aTime" type="time" class="w-full border rounded px-2 py-1" required />
+              </label>
+            </div>
+            <label class="block">
+              <span class="text-sm">Servicio</span>
+              <input id="aService" class="w-full border rounded px-2 py-1" placeholder="Ej: Consulta, Corte de pelo" />
+            </label>
+            <label class="block">
+              <span class="text-sm">Notas</span>
+              <textarea id="aNotes" class="w-full border rounded px-2 py-1" rows="2" placeholder="Notas adicionales"></textarea>
+            </label>
+            <div class="flex items-center gap-2">
+              <button id="submitBtn" type="submit" class="bg-indigo-600 text-white px-3 py-1 rounded">Crear cita</button>
+              <button id="cancelBtn" type="button" class="bg-gray-200 px-3 py-1 rounded hidden">Cancelar</button>
+              <span id="formMsg" class="text-sm text-gray-600"></span>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </main>
+
+    <template id="apptTpl">
+      <div class="bg-white p-4 rounded shadow flex items-start justify-between">
+        <div>
+          <div class="font-semibold appt-client">Cliente</div>
+          <div class="text-sm text-gray-600 appt-meta">Fecha · Hora · Servicio</div>
+          <div class="text-sm appt-notes mt-2">Notas</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <button class="editBtn bg-yellow-500 text-white px-3 py-1 rounded">Editar</button>
+          <button class="deleteBtn bg-red-500 text-white px-3 py-1 rounded">Borrar</button>
+        </div>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
