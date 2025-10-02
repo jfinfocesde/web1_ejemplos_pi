@@ -1,4 +1,4 @@
-# ProyectosVJS - Resumen de ejemplos
+# Proyectos de ejemplo
 
 Este repositorio contiene varios ejemplos pequeños (Ejemplo1..Ejemplo5) diseñados para aprender y practicar frontend con HTML, TailwindCSS y JavaScript, usando MockAPI para simular un backend cuando aplica.
 
